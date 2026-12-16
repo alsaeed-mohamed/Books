@@ -1,0 +1,11 @@
+// Not Gates
+CHIP  Not {                   // Defined chip named Not
+    IN in ;                 // Declares an input named in
+    OUT out ;              // Declares an output named out 
+
+    PARTS:               // list the chip's internal parts 
+    Nand (a = in , b = in , out = out ) ;       // Use Nand as a Not gates by connecting both inputs together .
+}
+// output : 
+// if input  in = 0  ->  out =  1 
+// if input  in = 1  ->  out =  0
