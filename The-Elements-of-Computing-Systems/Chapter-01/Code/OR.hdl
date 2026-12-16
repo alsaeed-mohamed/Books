@@ -1,0 +1,16 @@
+// OR Gates
+CHIP  Or {                   // Defined chip named OR
+    IN a , b ;                 // Declares an input named a , b
+    OUT out ;              // Declares an output named out 
+
+    PARTS:               // list the chip's internal parts 
+    Nand (a = a , b = a , out = t1 ) ;           
+    Nand (a = b , b = b , out = t2 );  
+    Nand ( a= t1 , b= t2 , out = out );       
+}
+// output : 
+// output is 1 when at least one input are 1
+// if input  a= 0  , b= 0 ->  out =  0 
+// if input  a= 0  , b= 1 ->  out =  1
+// if input  a= 1  , b= 0 ->  out =  1 
+// if input  a= 1  , b= 1  ->  out = 1

@@ -1,0 +1,17 @@
+// Multiplexor Gates
+CHIP  Mux {                   // Defined chip named Mux
+    IN a , b ,sel ;                 // Declares an input named a , b , sel 
+    OUT out ;              // Declares an output named out 
+
+    PARTS:               // list the chip's internal parts 
+    Not (in = sel , out = notsel );
+    And(a = a , b = notsel , out = x);
+    And (a= b , b = sel , out = y);
+    Or (a = x ,b = y , out = out );
+}
+// output : 
+// Select one input from multiple inputs 
+// if input  a= 0  , b= 0  , sel = 0 ->  out =  0 
+// if input  a= 0  , b= 1 , sel = 1 ->  out =  1
+// if input  a= 1  , b= 0 , sel = 0 ->  out =  1 
+// if input  a= 1  , b= 1  , sel = 1 ->  out = 1

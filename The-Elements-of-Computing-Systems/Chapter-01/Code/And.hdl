@@ -1,0 +1,15 @@
+// And Gates
+CHIP  And {                   // Defined chip named And
+    IN a , b ;                 // Declares an input named a , b
+    OUT out ;              // Declares an output named out 
+
+    PARTS:               // list the chip's internal parts 
+    Nand (a = a , b = b , out = t ) ;          // 
+    Nand (a = t , b = t , out = out );        // 
+}
+// output : 
+// output is 1 only when all input are 1
+// if input  a= 0  , b= 0 ->  out =  0 
+// if input  a= 0  , b= 1 ->  out =  0 
+// if input  a= 1  , b= 0 ->  out =  0 
+// if input  a= 1  , b= 1  ->  out = 1

@@ -1,0 +1,16 @@
+// Dmultiplexor Gates
+CHIP  DMux {                   // Defined chip named DMux
+    IN in ,sel ;                 // Declares an input named in , sel 
+    OUT a , b ;              // Declares an output named a , b 
+
+    PARTS:               // list the chip's internal parts 
+    Not (in = sel , out = notsel );
+    And(a = in , b = notsel , out = a);
+    And (a= in , b = sel , out = b);
+}
+// output : 
+// Routes one input to a selected output 
+// if input  in = 1   , sel = 0 ->  x = 1 , y = 0
+// if input  in = 1  , sel = 1 ->  x = 0 , y = 1
+// if input  in = 0  , sel = 1 ->  x = 0 , y = 0
+// if input  in = 0  , sel = 0 ->  x = 0 , y = 0

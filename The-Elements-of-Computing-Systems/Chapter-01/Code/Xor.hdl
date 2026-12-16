@@ -1,0 +1,17 @@
+// Xor Gates
+CHIP  Xor {                   // Defined chip named Xor
+    IN a , b ;                 // Declares an input named a , b
+    OUT out ;              // Declares an output named out 
+
+    PARTS:               // list the chip's internal parts 
+    Nand (a = a , b = b , out = t1 ) ;           
+    Nand (a = a , b = t1 , out = t2 ); 
+    Nand(a = b , b = t1 , out = t3 ); 
+    Nand ( a= t2 , b= t3 , out = out );       
+}
+// output : 
+// output is 1 when inputs are different
+// if input  a= 0  , b= 0 ->  out =  0 
+// if input  a= 0  , b= 1 ->  out =  1
+// if input  a= 1  , b= 0 ->  out =  1 
+// if input  a= 1  , b= 1  ->  out = 0
